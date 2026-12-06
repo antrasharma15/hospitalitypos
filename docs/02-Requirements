@@ -1,0 +1,53 @@
+# HospitalityPOS: Requirements
+
+## Functional requirements
+
+### Waiter
+- FR-W1: The system shall let the waiter select a table by its number.
+- FR-W2: The system shall let the waiter add menu items with quantities to an order.
+- FR-W3: The system shall let the waiter edit an order only before the chef starts cooking it.
+- FR-W4: The system shall send the order to the kitchen screen immediately after it is submitted.
+- FR-W5: The system shall let the waiter mark an order as served.
+
+### Chef
+- FR-C1: The system shall let the chef mark an order item as preparing or ready.
+- FR-C2: The system shall let the chef enter an estimated preparation time for an order.
+- FR-C3: The system shall let the chef mark a menu item as unavailable.
+- FR-C4: The system shall alert the manager when the chef reports low or out-of-stock ingredients.
+
+### Cashier
+- FR-CA1: The system shall let the cashier create a bill for a table's order.
+- FR-CA2: The system shall let the cashier apply a discount set by the manager.
+- FR-CA3: The system shall let the cashier record a payment (cash, UPI, or card).
+- FR-CA4: The system shall generate a receipt after payment.
+- FR-CA5: The system shall let the cashier request an order cancellation or refund for manager approval.
+
+### Manager
+- FR-M1: The system shall let the manager manage menu items and prices.
+- FR-M2: The system shall let the manager set discount rules.
+- FR-M3: The system shall let the manager approve or reject cancellations and refunds.
+- FR-M4: The system shall let the manager create and disable staff accounts.
+- FR-M5: The system shall let the manager update ingredient stock.
+
+### Owner
+- FR-O1: The system shall let the owner manage staff roles and access.
+- FR-O2: The system shall let the owner view sales reports.
+- FR-O3: The system shall show the owner top-selling dishes and busiest hours.
+
+### Customer
+- FR-CU1: The system shall let the customer view the menu.
+- FR-CU2: The system shall let the customer give feedback after payment.
+- FR-CU3: The system shall give the customer a receipt after payment.
+
+## Non-functional requirements
+
+| ID | Area | Requirement | How to test |
+|---|---|---|---|
+| NFR-1 | Performance | A new order shall appear on the kitchen screen within 1 second of the waiter submitting it. | Submit an order and time it on a second screen. |
+| NFR-2 | Security | A user shall only access features allowed for their role (for example, a cashier cannot open owner reports). | Log in as a cashier and try to open an owner page. |
+| NFR-3 | Consistency | When an order is confirmed, the order record, the stock deduction, and the kitchen ticket shall all succeed together or all fail together. | Force a failure halfway. No partial order or stock change must remain. |
+| NFR-4 | Payment | A bill shall be marked Paid only after the payment is confirmed, and the same payment shall never be recorded twice. | Tap Pay twice quickly. Only one payment is recorded. |
+| NFR-5 | Concurrency | If two orders request the last available portion of an item at the same time, the system shall accept only one and reject the other as out of stock. | Send two simultaneous orders for an item with stock 1. |
+| NFR-6 | Reliability | If the internet drops, the system shall save the order on the device and send it when the connection returns, without losing or duplicating it. | Turn off wifi, place an order, turn wifi on. The order arrives once. |
+
+> TODO (you): Stock is reserved when an order is confirmed, not when it is itserved. Write one sentence in your own words explaining why.

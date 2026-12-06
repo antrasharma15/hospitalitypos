@@ -1,0 +1,35 @@
+# HospitalityPOS: Problem Statement
+
+## Problem statement
+
+Today, small restaurants take orders on paper slips and verbal messages, and track stock by memory. This causes late orders, poor coordination between waiter, kitchen, and cashier, and almost no manager control over daily operations. Restaurants lose time, money, and customers because of delays, wasted food, and unmanaged feedback. HospitalityPOS solves this with a live kitchen screen, table-wise ordering, automatic stock tracking, role-based access for staff, and sales reports.
+
+## Problems found (from the restaurant workflow)
+
+1. No empty table is available
+2. Menu item is not available
+3. Customer is unhappy with service
+4. Chef is busy, so orders are delayed
+5. Ingredient is out of stock
+6. Customer changes the order at the last moment
+7. Payment fails
+8. Transaction fails (money debited from the customer but not credited to the restaurant)
+9. Network error
+
+## Users
+
+| Role | Type | Main purpose |
+|---|---|---|
+| Owner | Staff | Views reports, manages staff access |
+| Manager | Staff | Manages menu, stock, discounts, approvals |
+| Cashier | Staff | Creates bills, records payments, handles refund requests |
+| Chef | Staff | Sees the order queue, updates cooking status |
+| Waiter | Staff | Selects table, takes and serves orders |
+| Customer | External actor | Views menu, orders, pays, gives feedback |
+
+## Out of scope
+
+- Employee payroll and salary
+- Profit and loss accounting
+- Delivery-app integration (Swiggy/Zomato)
+
