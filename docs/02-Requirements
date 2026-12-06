@@ -37,7 +37,7 @@
 ### Customer
 - FR-CU1: The system shall let the customer view the menu.
 - FR-CU2: The system shall let the customer give feedback after payment.
-- FR-CU3: The system shall give the customer a receipt after payment.
+- FR-CU3: The system shall give the customer a receipt after payment..
 
 ## Non-functional requirements
 
@@ -48,6 +48,4 @@
 | NFR-3 | Consistency | When an order is confirmed, the order record, the stock deduction, and the kitchen ticket shall all succeed together or all fail together. | Force a failure halfway. No partial order or stock change must remain. |
 | NFR-4 | Payment | A bill shall be marked Paid only after the payment is confirmed, and the same payment shall never be recorded twice. | Tap Pay twice quickly. Only one payment is recorded. |
 | NFR-5 | Concurrency | If two orders request the last available portion of an item at the same time, the system shall accept only one and reject the other as out of stock. | Send two simultaneous orders for an item with stock 1. |
-| NFR-6 | Reliability | If the internet drops, the system shall save the order on the device and send it when the connection returns, without losing or duplicating it. | Turn off wifi, place an order, turn wifi on. The order arrives once. |
-
-> TODO (you): Stock is reserved when an order is confirmed, not when it is itserved. Write one sentence in your own words explaining why.
+| NFR-6 | Reliability | If the internet drops, the system shall save the order on the device and send it when the connection returns, without losing or duplicating it. | Turn off wifi, place an order, turn wifi on. The order arrives once why.
